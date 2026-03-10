@@ -1,0 +1,22 @@
+{
+  "name": "@relational-horizon/cli",
+  "version": "0.1.0",
+  "private": true,
+  "bin": {
+    "rh": "dist/index.js"
+  },
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "tsc -b",
+    "clean": "node -e \"require('fs').rmSync('dist',{recursive:true,force:true})\""
+  },
+  "dependencies": {
+    "@relational-horizon/core": "*",
+    "@relational-horizon/adapter-oracle": "*",
+    "simple-git": "^3.22.0",
+    "oracledb": "^6.0.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.4.0"
+  }
+}

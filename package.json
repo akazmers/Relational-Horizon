@@ -1,0 +1,19 @@
+{
+  "name": "relational-horizon",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Open-source AI-driven replacement for Oracle Designer",
+  "license": "MIT",
+  "workspaces": [
+    "packages/*",
+    "packages/adapters/*"
+  ],
+  "scripts": {
+    "build": "npm run build --workspaces",
+    "clean": "npm run clean --workspaces --if-present",
+    "rh": "node packages/cli/dist/index.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

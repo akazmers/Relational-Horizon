@@ -1,0 +1,10 @@
+export * from './schema/types.js';
+export * from './designer-repo/repo-types.js';
+export * from './designer-repo/repo-reader.js';
+export * from './designer-repo/repo-writer.js';
+export * from './sync/snapshot.js';
+export * from './sync/diff.js';
+export type { VcsProvider, VcsLogEntry, VcsFileStatus } from './vcs/vcs-provider.js';
+export { GitProvider } from './vcs/git-provider.js';
+export { SvnProvider } from './vcs/svn-provider.js';
+export { exportToVcs } from './vcs/export-to-vcs.js';

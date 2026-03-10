@@ -1,0 +1,41 @@
+services:
+  oracle:
+    image: gvenzl/oracle-xe:11.2.0.2-full
+    container_name: rh-oracle
+    ports:
+      - "1521:1521"
+    environment:
+      ORACLE_PASSWORD: OraPass123
+    volumes:
+      - oracle_data:/opt/oracle/oradata
+
+  tooljet_db:
+    image: postgres:15-alpine
+    container_name: rh-tooljet-db
+    environment:
+      POSTGRES_DB: tooljet
+      POSTGRES_USER: tooljet
+      POSTGRES_PASSWORD: tooljet_secret
+    volumes:
+      - tooljet_pg_data:/var/lib/postgresql/data
+
+  tooljet:
+    image: tooljet/tooljet-ce:latest
+    container_name: rh-tooljet
+    ports:
+      - "3000:3000"
+    environment:
+      TOOLJET_HOST: http://localhost:3000
+      LOCKBOX_MASTER_KEY: 0123456789abcdef0123456789abcdef
+      SECRET_KEY_BASE: 0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef
+      PG_HOST: tooljet_db
+      PG_DB: tooljet
+      PG_USER: tooljet
+      PG_PASS: tooljet_secret
+    depends_on:
+      - oracle
+      - tooljet_db
+
+volumes:
+  oracle_data:
+  tooljet_pg_data:
